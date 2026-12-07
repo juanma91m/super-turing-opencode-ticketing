@@ -36,6 +36,14 @@ Prueba del broker y los gates sin escribir en un producto ni llamar a Jira:
 TICKETING_TEST_PRODUCT=/raíz/física/virtual-broker node --test test/handoff.test.mjs
 ```
 
+Los encabezados obligatorios de ambos artefactos se mantienen en la
+[skill canónica de Ticketing](../../skills/workflow-ticket-handoff/SKILL.md).
+`node render-artifact-contract.mjs check` verifica que el comando nativo,
+la skill externa y el helper coincidan. Al cambiar ese contrato, `render
+helper|skill|command` muestra por stdout el archivo correspondiente
+actualizado; revisar el diff antes de reemplazarlo. No corre al arrancar,
+no modifica gates y no requiere que el helper de `agy` lea otra ruta.
+
 ## `agy`: uso habitual sin flags
 
 Abrir `agy` normalmente desde el producto enrolado. La skill usa
